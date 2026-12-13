@@ -41,3 +41,10 @@
 
 **Decisión:** en la fase 0 el inicio de sesión es solo visual: el botón entra al shell sin leer ni guardar lo capturado, y la pantalla lo dice. La fase 1 lo reemplaza por autenticación real.
 **Por qué:** permite revisar marca y navegación antes de construir identidad. No se publica nada en la fase 0.
+
+## ADR-008 · Correos transaccionales con plantillas propias
+
+**Decisión:** 13 plantillas propias en `src/modules/email/` (HTML con estilos en línea, compatible con clientes de correo, más versión de texto plano), con datos validados por Zod y escapado automático de todo lo interpolado. Los correos de negocio (factura, cotización, orden de compra, cobranza) muestran a la empresa que envía y su RFC; Vértice firma solo al pie. Vista previa en **Configuración › Plantillas de correo**.
+**Envío:** por ahora `sendEmail` solo registra el evento en el log (dominio del destinatario, nunca la dirección completa ni el contenido); no sale nada a internet.
+**Pendiente antes de la demo:** elegir proveedor de envío con plan gratuito. Casi todos exigen verificar un dominio propio para enviar a cualquier dirección. Mientras no se compre el dominio, la demo mostrará los correos en la vista previa o en una bandeja de prueba dentro de la app.
+**Pedida por:** Isaac, 13-dic-2026.

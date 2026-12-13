@@ -5,6 +5,7 @@ import {
   FileText,
   HandCoins,
   House,
+  Mail,
   Package,
   ReceiptText,
   ShoppingCart,
@@ -32,6 +33,7 @@ const ICONS: Record<IconName, LucideIcon> = {
   reports: BarChart3,
   company: Building2,
   users: Users,
+  mail: Mail,
 };
 
 export function NavIcon({ name, className }: { name: IconName; className?: string }) {

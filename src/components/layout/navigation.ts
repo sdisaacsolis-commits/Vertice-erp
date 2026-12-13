@@ -26,7 +26,8 @@ export type IconName =
   | "inventory"
   | "reports"
   | "company"
-  | "users";
+  | "users"
+  | "mail";
 
 export const CURRENT_PHASE = 0;
 
@@ -155,6 +156,13 @@ export const NAVIGATION: NavSection[] = [
         icon: "users",
         phase: 1,
         summary: "Usuarios, roles y permisos por empresa y sucursal.",
+      },
+      {
+        href: "/configuracion/correos",
+        label: "Plantillas de correo",
+        icon: "mail",
+        phase: 1,
+        summary: "Correos de registro, acceso, facturas y cobranza con la marca Vértice.",
       },
     ],
   },

@@ -28,6 +28,7 @@ describe("navegación", () => {
       "Reportes",
       "Empresas y sucursales",
       "Usuarios y roles",
+      "Plantillas de correo",
     ]) {
       expect(labels).toContain(required);
     }

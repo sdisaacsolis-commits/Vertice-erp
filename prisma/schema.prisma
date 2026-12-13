@@ -1,0 +1,25 @@
+// Vértice ERP — esquema de datos.
+// Fase 0: solo la raíz multiempresa. La fase 1 agrega sucursales, almacenes, usuarios, roles,
+// auditoría y Row Level Security (ver docs/DECISIONS.md, ADR-002).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Empresa (razón social). Es la unidad de aislamiento de datos y de suscripción.
+model Organization {
+  id        String   @id @default(uuid()) @db.Uuid
+  code      String   @unique
+  name      String
+  legalName String?
+  rfc       String?
+  timezone  String   @default("America/Mexico_City")
+  currency  String   @default("MXN")
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+}

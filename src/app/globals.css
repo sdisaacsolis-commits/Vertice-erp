@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+/* Tokens de marca Vértice (docs/BRAND.md). */
+@theme {
+  --color-brand-50: #eef3ff;
+  --color-brand-100: #dce6ff;
+  --color-brand-200: #b9ccff;
+  --color-brand-500: #3b63f3;
+  --color-brand-600: #2a4fdb;
+  --color-brand-700: #2140b0;
+  --color-brand-900: #16245e;
+
+  --color-vertex: #f5a524;
+  --color-vertex-50: #fff6e5;
+
+  --color-ink: #0d1526;
+  --color-ink-800: #18233a;
+  --color-ink-700: #24314d;
+  --color-surface: #ffffff;
+  --color-canvas: #f5f7fa;
+  --color-border: #e2e7ef;
+  --color-muted: #5b6576;
+
+  --font-sans:
+    var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius-card: 0.75rem;
+  --shadow-card: 0 1px 2px rgb(13 21 38 / 0.04), 0 4px 14px -6px rgb(13 21 38 / 0.08);
+  --animate-page: page-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-canvas text-ink antialiased;
+    font-family: var(--font-sans);
+  }
+  :focus-visible {
+    @apply outline-brand-500 outline-2 outline-offset-2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
